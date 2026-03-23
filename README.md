@@ -94,11 +94,12 @@ src/main/java/ma/fst/studentapi/
 
 **Requête dans Swagger :**
 
-![POST Request](screenshots/post_request.png)
+<img width="1568" height="705" alt="image" src="https://github.com/user-attachments/assets/72aa936e-07f7-43bd-b72e-443f12aaf76a" />
 
 **Réponse `201 Created` :**
 
-![POST Response](screenshots/post_response.png)
+<img width="1430" height="682" alt="image" src="https://github.com/user-attachments/assets/27cea79a-d907-4ef7-a7f8-d1d3d052baec" />
+
 
 ---
 
@@ -106,7 +107,8 @@ src/main/java/ma/fst/studentapi/
 
 **Réponse `200 OK` :**
 
-![GET All](screenshots/get_all.png)
+<img width="1456" height="820" alt="image" src="https://github.com/user-attachments/assets/6298887d-51ac-40be-9d24-c008a67407a2" />
+
 
 ---
 
@@ -116,7 +118,7 @@ src/main/java/ma/fst/studentapi/
 
 **Réponse `200 OK` :**
 
-![GET By ID](screenshots/get_by_id.png)
+<img width="1456" height="818" alt="image" src="https://github.com/user-attachments/assets/2a3afc27-14fe-48ac-943c-9c4eda26693f" />
 
 ---
 
@@ -135,11 +137,12 @@ src/main/java/ma/fst/studentapi/
 
 **Requête dans Swagger :**
 
-![PUT Request](screenshots/put_request.png)
+<img width="1524" height="783" alt="image" src="https://github.com/user-attachments/assets/df6828fc-cdf0-4b1c-b966-e88b063bdbed" />
+
 
 **Réponse `200 OK` :**
+<img width="1486" height="808" alt="image" src="https://github.com/user-attachments/assets/423b17ff-4ca9-45f2-b7fd-62d8806a8bdd" />
 
-![PUT Response](screenshots/put_response.png)
 
 ---
 
@@ -149,15 +152,10 @@ src/main/java/ma/fst/studentapi/
 
 **Réponse `204 No Content` :**
 
-![DELETE](screenshots/delete.png)
+<img width="1456" height="836" alt="image" src="https://github.com/user-attachments/assets/1885dfc7-01af-4fce-b682-536761031e81" />
 
 ---
 
-### 6. GET `/api/students/{id}` — Vérification après suppression
-
-**Réponse `404 Not Found` (comportement attendu) :**
-
-![404 Not Found](screenshots/404_not_found.png)
 
 > Le `GlobalExceptionHandler` intercepte la `ResourceNotFoundException` et retourne un message clair.
 
