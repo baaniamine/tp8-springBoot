@@ -5,10 +5,10 @@ import ma.fst.studentapi.dto.StudentResponseDTO;
 import ma.fst.studentapi.entity.Student;
 import org.springframework.stereotype.Component;
 
-@Component //detectable par spring automatiquement , dont elle le gere comme bean
+@Component // Registered as a Spring bean to centralize DTO/entity conversions.
 public class StudentMapper {
 
-    //utilise lors d une requete POST ou PUT
+    // Creates a new entity instance from API input data.
     public Student toEntity(StudentRequestDTO dto) {
         Student student = new Student();
         student.setFirstName(dto.firstName());
@@ -19,7 +19,7 @@ public class StudentMapper {
         return student;
     }
 
-    // utilisé pour envoyer une reponse JSON au client a travers API
+    // Shapes the entity into the data exposed by the REST API.
     public StudentResponseDTO toResponseDTO(Student student) {
         return new StudentResponseDTO(
                 student.getId(),
@@ -32,6 +32,7 @@ public class StudentMapper {
     }
 
     public void updateEntityFromDTO(StudentRequestDTO dto, Student student) {
+        // Applies incoming changes on the managed entity before saving it.
         student.setFirstName(dto.firstName());
         student.setLastName(dto.lastName());
         student.setEmail(dto.email());

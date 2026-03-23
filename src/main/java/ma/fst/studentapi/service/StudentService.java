@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service //indique que cette classe appartient a la couche metier
+@Service // Marks this class as part of the business layer.
 public class StudentService {
 
     private final StudentRepository studentRepository;
@@ -27,7 +27,7 @@ public class StudentService {
         return studentMapper.toResponseDTO(savedStudent);
     }
 
-    //recuperer tous les etudiants
+    // Maps persisted entities to response DTOs before returning them to the API layer.
     public List<StudentResponseDTO> getAllStudents() {
         return studentRepository.findAll()
                 .stream()
@@ -35,18 +35,18 @@ public class StudentService {
                 .toList();
     }
 
-    //recherche d un etudiant par id
+    // Throws a domain-specific exception when the requested student does not exist.
     public StudentResponseDTO getStudentById(Long id) {
         Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Étudiant introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
 
         return studentMapper.toResponseDTO(student);
     }
 
-    //met a jour les champs a partir du DTO
+    // Reuses the existing entity so JPA updates the current row instead of inserting a new one.
     public StudentResponseDTO updateStudent(Long id, StudentRequestDTO dto) {
         Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Étudiant introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
 
         studentMapper.updateEntityFromDTO(dto, student);
         Student updatedStudent = studentRepository.save(student);
@@ -54,10 +54,10 @@ public class StudentService {
         return studentMapper.toResponseDTO(updatedStudent);
     }
 
-    //verifier l'existance de l etudiant par son id puis le supprimer
+    // Loads the entity first so the API returns a clear 404 when the id is unknown.
     public void deleteStudent(Long id) {
         Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Étudiant introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
 
         studentRepository.delete(student);
     }

@@ -4,24 +4,23 @@ import jakarta.validation.constraints.*;
 
 public record StudentRequestDTO(
 
-        //@NotBlank verifie que la chaine n est pas vide
-        @NotBlank(message = "Le prénom est nécessaire")
+        // Rejects blank names before the request reaches the service layer.
+        @NotBlank(message = "First name is required")
         String firstName,
 
-        @NotBlank(message = "Le nom est nécessaire")
+        @NotBlank(message = "Last name is required")
         String lastName,
 
-        //@Email pour le format d'email
-        @NotBlank(message = "L'email est nécessaire")
-        @Email(message = "Format d'email invalide , entrer l'email")
+        @NotBlank(message = "Email is required")
+        @Email(message = "Please provide a valid email address")
         String email,
 
-        @NotBlank(message = "La filière est nécessaire")
+        @NotBlank(message = "Major is required")
         String major,
 
-        @NotNull(message = "L'âge est obligatoire")
-        @Min(value = 18, message = "L'âge minimal est 18")
-        @Max(value = 80, message = "L'âge maximal est 80")
+        @NotNull(message = "Age is required")
+        @Min(value = 18, message = "Minimum age is 18")
+        @Max(value = 80, message = "Maximum age is 80")
         Integer age
 ) {
 }

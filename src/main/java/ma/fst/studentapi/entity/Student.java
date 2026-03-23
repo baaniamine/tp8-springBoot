@@ -7,17 +7,18 @@ import jakarta.persistence.*;
 public class Student {
 
     @Id
+    // Uses the database auto-increment strategy for primary keys.
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    //nullable interdit les valeurs nulles
+    // This column is required at the database level.
     @Column(nullable = false)
     private String firstName;
 
     @Column(nullable = false)
     private String lastName;
 
-    //unique : impose l’unicité
+    // Email must stay unique to avoid duplicate student records.
     @Column(nullable = false, unique = true)
     private String email;
 
@@ -27,7 +28,7 @@ public class Student {
     @Column(nullable = false)
     private Integer age;
 
-    //Constructeur sans parametre
+    // Required by JPA when hydrating entities from the database.
     public Student() {
     }
 

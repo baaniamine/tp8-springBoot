@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class StudentapiApplication {
 
 	public static void main(String[] args) {
+		// Bootstraps the full Spring application context.
 		SpringApplication.run(StudentapiApplication.class, args);
 	}
-
 }

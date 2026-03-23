@@ -1,7 +1,6 @@
 package ma.fst.studentapi.dto;
 
-
-//ce dto represente les donnees renvoyees par API au client
+// Represents the student data returned to API consumers.
 public record StudentResponseDTO(
         Long id,
         String firstName,

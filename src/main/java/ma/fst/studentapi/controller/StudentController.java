@@ -22,6 +22,7 @@ public class StudentController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public StudentResponseDTO addStudent(@Valid @RequestBody StudentRequestDTO dto) {
+        // Input validation runs before the request reaches the service layer.
         return studentService.addStudent(dto);
     }
 
@@ -38,6 +39,7 @@ public class StudentController {
     @PutMapping("/{id}")
     public StudentResponseDTO updateStudent(@PathVariable Long id,
                                             @Valid @RequestBody StudentRequestDTO dto) {
+        // The service reuses the existing entity and applies the incoming changes.
         return studentService.updateStudent(id, dto);
     }
 

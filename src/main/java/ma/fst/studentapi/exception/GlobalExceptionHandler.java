@@ -12,7 +12,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleResourceNotFound(ResourceNotFoundException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
-        problemDetail.setTitle("Ressource introuvable");
+        problemDetail.setTitle("Resource not found");
         problemDetail.setDetail(ex.getMessage());
         return problemDetail;
     }
@@ -20,11 +20,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidationException(MethodArgumentNotValidException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-        problemDetail.setTitle("Erreur de validation");
+        problemDetail.setTitle("Validation error");
         problemDetail.setDetail(
                 ex.getBindingResult().getFieldError() != null
                         ? ex.getBindingResult().getFieldError().getDefaultMessage()
-                        : "Données invalides"
+                        : "Invalid request data"
         );
         return problemDetail;
     }
@@ -32,7 +32,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleGenericException(Exception ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
-        problemDetail.setTitle("Erreur interne du serveur");
+        problemDetail.setTitle("Internal server error");
         problemDetail.setDetail(ex.getMessage());
         return problemDetail;
     }
